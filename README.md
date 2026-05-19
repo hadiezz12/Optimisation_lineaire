@@ -31,15 +31,8 @@ cd simplex_solver
 
 ### Option 1 : Interface Graphique (Recommandée)
 
-```bash
-python lancer.py
-```
-
-ou directement :
-
-```bash
 python gui.py
-```
+
 
 #### Étapes :
 1. Définissez le nombre de variables et de contraintes
@@ -67,7 +60,6 @@ Le menu interactif vous guidera pour saisir votre problème :
 
 ```
 simplex_solver/
-├── lancer.py              # Point d'entrée principal (GUI)
 ├── gui.py                 # Interface graphique Tkinter
 ├── cli.py                 # Interface ligne de commande
 ├── solver.py              # Moteur de résolution (algorithme Simplex)
@@ -91,21 +83,6 @@ Sous les contraintes :
 - 2x₁ + x₂ ≤ 7
 - x₁, x₂ ≥ 0
 
-**Procédure** :
-1. Lancez `python lancer.py`
-2. Définissez n=2 variables, m=2 contraintes
-3. Choisissez "max" pour maximisation
-4. Saisissez l'objectif : c₁=3, c₂=2
-5. Saisissez les contraintes
-6. Résolvez pour obtenir : x₁=3, x₂=1, valeur objectif=11
-
-## 🔢 Formats d'Entrée
-
-Les champs acceptent :
-- **Entiers** : `5`, `-3`
-- **Décimaux** : `2.5`, `0.75`
-- **Fractions** : `3/2`, `7/4`
-
 ## 🛠️ Technologies Utilisées
 
 - **Python 3** : Langage de programmation
@@ -124,16 +101,8 @@ Lorsque le domaine réalisable n'est pas trivial (p.ex., certains membres droits
 Pour les problèmes nécessitant des solutions en nombres entiers, l'algorithme applique automatiquement des coupes de Gomory pour raffiner progressivement la solution.
 
 ### Anti-Cyclage
-La règle de Bland est implémentée pour détecter et prévenir le cyclage dans les cas dégénérés.
+La règle de   est implémentée pour détecter et prévenir le cyclage dans les cas dégénérés.
 
-## 📈 Cas de Test
-
-Le solveur gère :
-- Problèmes simples en 2-3 variables
-- Problèmes multi-dimensionnels
-- Domaines réalisables vides
-- Solutions infinies
-- Cas dégénérés
 
 ## 🐛 Débogage
 
@@ -144,9 +113,6 @@ Les sorties détaillées incluent :
 - Détection de dégénérescence
 - Faces optimales
 
-## 📄 Licence
-
-Projet académique - À usage libre
 
 ## 👨‍💻 Auteur
 
@@ -158,18 +124,11 @@ Développé comme projet de travaux dirigés (TD) en programmation linéaire.
 2. **Fractions** : Utilisez les fractions (ex: 1/3) pour résultats exacts
 3. **Contraintes ≥** : Multipliez par -1 pour convertir en contraintes ≤
 4. **Pas de Limites Supérieures** : Les variables sont supposées positives (x ≥ 0)
-5. **Console** : Activez le mode CLI pour voir les détails techniques
 
-## ❓ FAQ
 
-**Q: Comment gérer une contrainte de type ≥ ?**
-R: Multipliez toute la ligne par -1. Par exemple, x + y ≥ 5 devient -x - y ≤ -5
 
-**Q: Puis-je utiliser des nombres décimaux ?**
-R: Oui, mais les fractions (ex: 1/3) donnent des résultats plus exacts.
+NOTEZ BIEN : Multipliez toute la ligne par -1. Par exemple, x + y ≥ 5 devient -x - y ≤ -5
 
-**Q: Que signifie "dégénérescence détectée" ?**
-R: Le problème a des solutions de base dégénérées. L'algorithme continue mais avec la règle de Bland activée.
 
 ---
 
